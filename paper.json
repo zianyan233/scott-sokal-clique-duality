@@ -2,5 +2,30 @@
   "title": "Clique sums and planar duality for inverse powers of spanning-tree polynomials",
   "author": "Yuanhongde Wang",
   "status": "preprint",
-  "problem_source": {"venue": "Acta Mathematica", "authors": "Alexander D. Scott and Alan D. Sokal", "locator": "Section 7.1, remarks (1)–(2), pp. 376–377", "url": "https://doi.org/10.1007/s11511-014-0121-6"}
+  "problem_source": {
+    "venue": "Acta Mathematica",
+    "authors": "Alexander D. Scott and Alan D. Sokal",
+    "locator": "Section 7.1, remarks (1)–(2), pp. 376–377",
+    "url": "https://doi.org/10.1007/s11511-014-0121-6"
+  },
+  "problemSources": [
+    {
+      "label": "Acta Mathematica · Scott–Sokal, §7.1 remarks (1)–(2), pp. 376–377",
+      "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6797-11511_2014_Article_121.pdf#page=54"
+    }
+  ],
+  "date": "2026-12-15",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "zenodoDoi": "10.5281/zenodo.25216004",
+  "verification": "Proves clique-sum closure and gives planar-duality counterexamples for non-half-integer exponents above one. The 34 Lean checks cover abstract finite differences and an octahedral certificate.",
+  "aiDisclosure": "AI tools assisted research, drafting, and verification; internal review is not external peer review."
 }
