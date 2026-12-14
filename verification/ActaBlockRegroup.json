@@ -1,0 +1,41 @@
+{
+  "source": {
+    "ActaBlockRegroup": "6cbba29762c47bdcda2fe7665d3c80e9e4f3faab7ecb870be195220f167e1958"
+  },
+  "rows": [
+    {
+      "name": "ActaBlockRegroup",
+      "rc": 0,
+      "elapsed": 10.347,
+      "rss_sample": 1009264,
+      "rss_child_highwater": 1015284,
+      "min_mem": 8457280,
+      "min_disk": [
+        6425636,
+        5103192
+      ],
+      "stdout_sha": "ccbb927da7951f7463514720757403817a14574639803ed1b97793dc0790306e",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "ActaMixedShift.fd_blocks_iff",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.clique_translation_joint",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

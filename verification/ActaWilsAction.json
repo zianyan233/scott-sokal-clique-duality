@@ -1,0 +1,57 @@
+{
+  "source": {
+    "ActaWilsAction": "8cd982cdbfac2c66d53b3f426e52b1c3cf1521239b526ee575b16690db06287f"
+  },
+  "rows": [
+    {
+      "name": "ActaWilsAction",
+      "rc": 0,
+      "elapsed": 5.657,
+      "rss_sample": 1010716,
+      "rss_child_highwater": 1018332,
+      "min_mem": 8457480,
+      "min_disk": [
+        6433584,
+        5103192
+      ],
+      "stdout_sha": "76e1b8ea1e41d9d2c78cfb39d1fede4e8b2dafbb88eca62c61b915904037d9dd",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "ActaMixedShift.WilsAction.monoid_arbitrary",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.WilsAction.pull_test",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.WilsAction.pull_op",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.WilsAction.arbitrary_signed_action",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

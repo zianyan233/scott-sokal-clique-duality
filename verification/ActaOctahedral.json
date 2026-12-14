@@ -1,0 +1,77 @@
+{
+  "source": {
+    "ActaOctahedral": "1317f924bf068eb28e1407430df5fbd284f8d27d31519dd87eef8b4728c03cf9"
+  },
+  "rows": [
+    {
+      "name": "ActaOctahedral",
+      "rc": 0,
+      "elapsed": 6.72,
+      "rss_sample": 1033740,
+      "rss_child_highwater": 1033528,
+      "min_mem": 8455532,
+      "min_disk": [
+        6436940,
+        5103192
+      ],
+      "stdout_sha": "f441d219c51fe2134a39e73c0d2e9a27bde1216021b24394ef25c6da07b3edc8",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "ActaOctahedral.adjacency_is_complete_tripartite",
+      []
+    ],
+    [
+      "ActaOctahedral.stress_is_rank_one_square",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaOctahedral.stress_psd",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaOctahedral.stress_kernel",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaOctahedral.edge_row_is_restricted_square",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaOctahedral.mix_unmix",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaOctahedral.full_coefficient_space",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

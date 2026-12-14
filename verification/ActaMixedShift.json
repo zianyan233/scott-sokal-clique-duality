@@ -1,0 +1,57 @@
+{
+  "source": {
+    "ActaMixedShift": "cbcccc4689ae4a7169a435c185a5d13a49bd9afa22b5665449662f5e2dbec165"
+  },
+  "rows": [
+    {
+      "name": "ActaMixedShift",
+      "rc": 0,
+      "elapsed": 13.217,
+      "rss_sample": 862788,
+      "rss_child_highwater": 870704,
+      "min_mem": 8490280,
+      "min_disk": [
+        6439028,
+        5103192
+      ],
+      "stdout_sha": "bd0cc6231d07fcc5439466739534bd9c312b98489e6081cf200cb53b5bd1e1d3",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "ActaMixedShift.diff_prod_apply",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.signedEval_append",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.signedEval_negate",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.diffs_private_apply",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -1,0 +1,49 @@
+{
+  "source": {
+    "ActaCliqueAdapter": "61899bf32d3ae3b135bdaa00c022ae77f150d8cc77d449e9bc5b2fe4a7c2ef71"
+  },
+  "rows": [
+    {
+      "name": "ActaCliqueAdapter",
+      "rc": 0,
+      "elapsed": 2.624,
+      "rss_sample": 933316,
+      "rss_child_highwater": 941188,
+      "min_mem": 8507848,
+      "min_disk": [
+        6438328,
+        5103192
+      ],
+      "stdout_sha": "9320646df4fe05b510bfabd713a969e4ef13ab51800f8be9ef3fa8f0c17d7f0b",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "ActaMixedShift.signedEval_mul_commute",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.private_composite",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.clique_translation_block",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

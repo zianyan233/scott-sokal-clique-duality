@@ -1,0 +1,468 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFileExists{fonts/lmroman10-regular.otf}{
+\setmainfont{lmroman10-regular.otf}[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmathfont{latinmodern-math.otf}[Path=fonts/]
+}{\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\rule{.65ex}{.65ex}\par}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\detp}[1]{\det\!\left(#1\right)}
+\title{Clique sums and planar duality for inverse powers\\
+of spanning-tree polynomials}
+\author{Yuanhongde Wang\\
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(\beta>0\), let \(\G_\beta\) be the class of finite graphs whose
+spanning-tree polynomial to the power \(-\beta\) is completely monotone.
+We prove that \(\G_\beta\) is closed under clique sums of every order.
+For each \(\beta>1\) with \(2\beta\notin\Z\), we construct a plane graph
+in \(\G_\beta\) whose dual is not in \(\G_\beta\).
+These results answer two questions of Scott and Sokal.
+For \(1<\beta<3/2\), the octahedron is a minor-minimal obstruction,
+so excluding \(K_5\) does not characterize the class.
+\end{abstract}
+
+\section{Introduction}
+For a finite graph \(G\), let \(T_G\) be its spanning-tree polynomial,
+with the convention that it is the product of the corresponding
+polynomials of its components. A function \(f\) on an open positive
+orthant is \emph{completely monotone} if it is smooth and
+\[
+ (-1)^{|\alpha|}\partial^\alpha f(x)\ge 0
+ \qquad\text{for every multi-index \(\alpha\) and every \(x>0\).}
+\]
+The class \(\G_\beta\) consists of the graphs \(G\) for which
+\(T_G^{-\beta}\) has this property. Loops do not affect \(T_G\);
+parallel edges are handled by substituting the sum of their weights
+for the weight of one edge. Scott and Sokal proved that \(\G_\beta\)
+is minor-closed and contains every graph when \(2\beta\) is a positive
+integer \cite[Proposition~7.2 and Corollary~1.8(a)]{SS}.
+They asked whether the class is closed under gluing along triangles,
+and whether its planar members are closed under duality at
+\(\beta>1\) with \(2\beta\notin\Z\)
+\cite[\S7.1, Remarks~(1) and~(2) after Proposition~7.4,
+pp.~376--377]{SS}.
+
+\begin{theorem}\label{thm:clique}
+For every \(\beta>0\), the class \(\G_\beta\) is closed under
+gluing along any common clique, with or without subsequent deletion
+of edges of that clique.
+\end{theorem}
+
+\begin{theorem}\label{thm:dual}
+For every \(\beta>1\) with \(2\beta\notin\Z\), there is a simple
+plane triangulation \(G\notin\G_\beta\) with \(G^*\in\G_\beta\).
+\end{theorem}
+
+The second theorem concerns planar dual closure, not a general
+excluded-minor characterization. Our example for \(1<\beta<3/2\)
+does answer the more specific \(K_5\)-only alternative posed in
+\cite[p.~335, after Problem~1.13\(^{\prime}\)]{SS}.
+
+\section{Gluing along a clique}
+For \(h\ge0\), write \(\tau_h f(z)=f(z+h)\) and
+\(\delta_h=I-\tau_h\). A smooth function on an orthant is completely
+monotone exactly when all products of signed differences \(\delta_h\)
+have nonnegative values, including the empty product.
+Integrating the signed mixed directional derivatives gives one
+implication. For the other, take the differences in coordinate
+directions, divide by the product of their positive step sizes, and
+send the step sizes to zero. This also shows that a pointwise limit
+of completely monotone functions is completely monotone whenever
+the limit is smooth. On an orthant with several variable blocks it
+suffices to test products of differences supported in individual blocks.
+
+\begin{lemma}\label{lem:glue}
+Let \(H\) be completely monotone, and suppose that both smooth
+functions
+\[
+ F_i(x_i,z)=a_i(x_i)H(z+c_i(x_i)),\qquad i=1,2,
+\]
+are completely monotone, where \(a_i>0\), \(c_i\ge0\) coordinatewise,
+and the two private variable blocks \(x_1,x_2\) are disjoint.
+If the function
+\[
+ a_1(x_1)a_2(x_2)H(z+c_1(x_1)+c_2(x_2))
+\]
+is smooth, it is completely monotone.
+\end{lemma}
+
+\paragraph{Laplace-transform proof.}
+The representation theorem \cite[Theorem~2.2]{SS} gives
+\(H(z)=\int e^{-z\cdot r}\,d\nu(r)\) for a positive measure \(\nu\)
+on the closed nonnegative orthant. Set
+\(K_i(x_i,r)=a_i(x_i)e^{-c_i(x_i)\cdot r}\).
+Fix \(x_i\) and a finite product \(E_i\) of signed differences
+on its block. The function \(E_i F_i(x_i,z)\) is completely monotone
+in \(z\), and is the Laplace transform of the signed measure
+\((E_iK_i)(x_i,r)\,d\nu(r)\).
+Hence \(E_iK_i\ge0\) almost everywhere for this fixed test.
+Indeed, uniqueness may be applied after tilting by \(e^{-z_0\cdot r}\)
+for a fixed \(z_0>0\), making all measures finite. The pushforward
+under \(r\mapsto(e^{-r_j})_j\) has its monomial moments determined by
+values of the original transform at \(z_0+\N_0^m\), where \(m\)
+is the number of \(z\)-coordinates. Polynomial density on the compact
+cube, and injectivity with a measurable inverse on the image, give
+uniqueness. The complete signed difference of the proposed function
+for the two fixed private tests and any boundary steps \(h_j\)
+is the integral of
+\[
+ e^{-z\cdot r}(E_1K_1)(E_2K_2)
+       \prod_j(1-e^{-h_j\cdot r}),
+\]
+which is nonnegative. Integrability follows by finite expansion,
+since all shifts are nonnegative. Only two almost-everywhere
+conclusions are intersected for each fixed test.
+
+\paragraph{A finite-difference proof.}
+Let \(C\) be the cone of functions of \(z\) tested nonnegative by
+every signed difference product and point evaluation. Each
+\(\tau_c\) with \(c\ge0\), and each \(I\pm\tau_c\), preserves \(C\).
+For fixed private tests and inputs the private differences act on
+\(H\) by two finite signed sums of shifts. Divide each by the sum of
+absolute values of its coefficients (the zero case is immediate),
+obtaining \(A,B\) with \(I\pm A,I\pm B\) preserving \(C\).
+By hypothesis \(H,AH,BH\) belong to \(C\); we need \(BAH\in C\).
+This kind of implication follows from Wils's ideal-center result \cite[Proposition~1.11]{Wils},
+applied to the order ideal generated by \(H\): \(B\) is bounded
+between \(-I\) and \(I\) in the cone order and \(BH\in C\).
+Here is a direct proof.
+
+Put \(X=AH\), \(U=I-B\), \(V=I+B\), and \(D=U-I\).
+In the order defined by \(C\), we have \(0\le_C X\le_C H\)
+and \(UH\le_C H\), and \(U,V\) preserve \(C\). For \(Y\in C\)
+and a real number \(a\), set
+\[
+ W_n(a)=(a^2+n)Y+2anDY+n(n-1)D^2Y .
+\]
+The identities \(W_0(a)=a^2Y\) and
+\(2W_{n+1}(a)=U W_n(a+1)+V W_n(a-1)\) give \(W_n(a)\in C\).
+Taking \(a=0\), dividing by \(n(n-1)\) and taking a pointwise
+limit shows \(D^2Y\in C\): every defining test uses only finitely
+many evaluations. For any such test \(\lambda\), the sequence
+\(\lambda(U^nX)\) stays between \(0\) and \(\lambda(H)\), and has
+second differences \(\lambda(D^2U^nX)\ge0\).
+A bounded-above convex sequence is nonincreasing, so
+\(\lambda(UX)\le\lambda(X)\). Thus \(BX=BAH\in C\).
+The private shifts commute, and testing all boundary differences
+now proves the lemma.
+
+\begin{proof}[Proof of Theorem~\ref{thm:clique}]
+Disjoint unions and cut-vertex gluings are in
+\cite[Proposition~7.2]{SS}. For a larger common clique \(K\),
+factor out any components disjoint from it. Use variables \(z\)
+for the retained shared edges, and separate variables \(x_i\)
+for the private edges on the two sides.
+
+Ground the Laplacian at a vertex of \(K\). The matrix-tree theorem
+and the Schur complement show that eliminating an interior vertex
+with neighbor conductances \(w_j\) multiplies the determinant by
+\(s=\sum_j w_j>0\) and increments the conductance between remaining
+neighbors \(j,k\) by \(w_jw_k/s\).
+This is the usual star--mesh step in Kron reduction \cite{DB}.
+It preserves connectedness of the remaining weighted graph.
+No eliminated pivot or increment depends on \(z\), since no shared
+edge has an interior endpoint. Eliminating the two interiors
+introduces no edges between them, so the pivot factors \(D_i>0\)
+and the increments \(c_i\ge0\) computed in the separate summands
+give
+\[
+ T_{G_i}=D_i(x_i)T_K(z+c_i(x_i)),\qquad
+ T_{G_1\cup_K G_2}
+   =D_1(x_1)D_2(x_2)T_K(z+c_1(x_1)+c_2(x_2)).
+\]
+An empty elimination has pivot factor one and zero increments.
+The clique \(K\) is a minor of each summand; therefore
+\(H=T_K^{-\beta}\) is completely monotone and
+Lemma~\ref{lem:glue} applies with \(a_i=D_i^{-\beta}\).
+Subsequent edge deletions, including deletions that disconnect the
+graph, follow from minor closure.
+\end{proof}
+
+We use the following consequence:
+\begin{equation}\label{eq:width}
+ \tw(H)\le k,\quad \beta\ge (k-1)/2
+ \quad\Longrightarrow\quad H\in\G_\beta
+ \qquad(\beta>0,\ k\ge1).
+\end{equation}
+Complete the graph using a width-\(k\) elimination order and recover
+the completion in reverse by gluing complete graphs of order
+at most \(k+1\). Each belongs to \(\G_\beta\) by the real
+determinant theorem \cite[Theorem~1.2(a)]{SS}.
+Apply Theorem~\ref{thm:clique} and delete the added edges.
+Salazar \cite{Sal} independently proved the strict-inequality
+treewidth criterion (the endpoints are covered by Scott and
+Sokal's half-integer result). In particular the membership of
+\(K_5-e\) and the four-spoke wheel for \(1<\beta<3/2\)
+is prior work, as is treewidth sufficiency itself.
+\section{A signed-stress obstruction}
+Consider a real symmetric pencil \(L(x)=\sum_e x_eA_e\)
+with \(A_e\succeq0\) and \(L(x)\succ0\) for \(x>0\).
+
+\begin{lemma}\label{lem:stress}
+Suppose \(\detp{L(x)}^{-\beta}\) is completely monotone on \(x>0\).
+Let \(S=L(s)\succeq0\) for a real vector \(s\) of possibly mixed
+signs, with \(\beta>0\). If the restrictions to \(\ker S\) of the quadratic forms
+\(A_e\) span all quadratic forms on \(\ker S\), and
+\(m=\dim\ker S\ge1\), then
+\[
+  2\beta\in\Z \qquad\text{or}\qquad \beta\ge (m-1)/2 .
+\]
+\end{lemma}
+\begin{proof}
+Write \(s=p-n\) with \(p,n\ge0\). Fix \(u\ge0\) and \(x>0\).
+Set \(M=L(x+up)\) and \(N=uL(n)\).
+Since \(M-N=L(x)+uS\succ0\), the eigenvalues \(\lambda_j\) of
+\(M^{-1/2}NM^{-1/2}\) lie in \([0,1)\).
+Consequently the analytic branch of
+\[
+ \detp{M-zN}^{-\beta}
+     =\detp{M}^{-\beta}\prod_j(1-z\lambda_j)^{-\beta}
+\]
+that is positive at \(z=0\) has Taylor radius greater than one
+and gives the positive inverse power at \(z=1\).
+Writing \(f(x)=\detp{L(x)}^{-\beta}\), its \(j\)-th Taylor
+coefficient as a function of \(x\) is
+\(\frac{u^j}{j!}(-1)^j\partial_n^j f(x+up)\).
+This is completely monotone in \(x\), because \(n\ge0\)
+and \(f\) is completely monotone. Each finite Taylor sum evaluated
+at \(z=1\) is therefore completely monotone in \(x\).
+The pointwise limit \(\detp{L(x)+uS}^{-\beta}\) is smooth
+and is completely monotone by signed differences.
+
+If \(P\) has orthonormal columns spanning \(\ker S\) and
+\(q=\operatorname{rank}S\), the coefficient of \(u^q\) in
+\(\detp{L(x)+uS}\) is
+\(\detp{S|_{(\ker S)^\perp}}\,\detp{P^{\mathrm T}L(x)P}\).
+This follows by writing the determinant in an orthonormal basis
+adapted to the range and kernel, including the rank-zero case
+with the empty determinant one. Scale the inverse powers by
+\(u^{q\beta}\) and let \(u\to\infty\).
+The smooth limit, up to a positive constant, is
+\(\detp{P^{\mathrm T}L(x)P}^{-\beta}\), so it too is completely
+monotone. Full span means the positive image of the compressed
+pencil is a nonempty open convex cone in \(\Sym_m(\R)\),
+consisting of positive definite matrices. Complete monotonicity
+passes to the determinant on this cone by lifting each evaluation
+point and each direction to positive preimages.
+Scott and Sokal's necessity theorem
+\cite[Theorem~1.3(a) and its full-span consequence]{SS}
+now gives the stated restriction.
+\end{proof}
+
+\section{The plane family}
+For \(s\ge0\), let \(\Delta_s\) be the triangular grid on
+\(\{(a,b,c)\in\Z_{\ge0}^3:a+b+c=s\}\), with edges given by
+unit transfers \(e_i-e_j\) for \(i\ne j\), where \(e_i\) is
+the \(i\)-th standard basis vector. For \(t\ge2\),
+start with \(\Delta_{t-1}\), surround it with a triangle
+\(O_1O_2O_3\), and join \(O_i\) to every grid vertex whose
+\(i\)-th coordinate is zero. Call the resulting graph \(G_t\).
+
+For an explicit plane embedding, take unit vectors \(C_i\) in
+directions \(0,120,240\) degrees, and put each grid point
+\(v\) at \(\sum_i v_i C_i/(t-1)\) and \(O_i=-R C_i\), where
+\(R>2\). At \(R=2\), each \(C_i\) is at the midpoint of the
+opposite outer side; for \(R>2\) the inner triangle is strictly
+inside. The six segments \(C_iO_j\), \(i\ne j\), are in distinct
+\(60\)-degree sectors with interiors outside the inner triangle.
+They do not cross and split the annular region into the three
+triangles \(O_iC_jC_k\) and the three triangles \(O_jO_kC_i\),
+where \(i,j,k\) are distinct. Subdividing each \(O_iC_jC_k\)
+by the spokes to its inner side produces exactly the side fans.
+Thus \(G_t\) is a plane triangulation.
+
+\subsection{Obstruction in the primal}
+Ground \((0,t-1,0)\) and regard the Laplacian quadratic form as a
+sum of edge squares of scalar vertex potentials \(a_v\).
+The positive semidefinite stress
+\[
+ Q(a)=\sum_{p\in V(\Delta_{t-2})}
+        (a_{p+e_1}+a_{p+e_2}-2a_{p+e_3})^2
+\]
+is a signed combination of the edge squares, by
+\((a+b-2c)^2=2(a-c)^2+2(b-c)^2-(a-b)^2\) on each
+unit triangle. Its kernel has free base potentials
+\(b_i=a_{(i,t-1-i,0)}\), with \(b_0=0\), and free outer
+potentials \(u_j=a_{O_j}\). Averaging upward from the base gives
+\[
+ y_{i,r}:=a_{(i,t-1-i-r,r)}
+ =2^{-r}\sum_{\ell=0}^r\binom r\ell b_{i+\ell},
+ \qquad 0\le r\le t-1,\quad 0\le i\le t-1-r.
+\]
+The midpoint grid is the construction of
+Fiorini, Huynh, Joret and Muller \cite[Lemma~4]{FHJM};
+we use it here as a signed stress, with the extra outer triangle.
+The kernel has dimension \((t-1)+3=t+2\).
+
+For completeness, the compressed squares span all quadratic forms.
+Use inner coordinates \(d_i=b_{i+1}-b_i\) for \(0\le i\le t-2\).
+A horizontal edge in row \(r\) gives the square of
+\(2^{-r}\sum_{\ell=0}^r\binom r\ell d_{i+\ell}\).
+Row zero supplies all \(d_i^2\). For \(r>0\) the only term whose
+index separation is \(r\) is \(2^{1-2r}d_id_{i+r}\).
+Induct on \(r\) to get all inner products \(d_id_j\).
+Each grid side affinely spans the space of inner linear forms:
+the base uses \(b_0,\ldots,b_{t-1}\), the side \(i=0\)
+introduces \(b_r\) at step \(r\) with coefficient \(2^{-r}\),
+and the opposite side uses the same argument after reversing the
+base and subtracting \(b_{t-1}\). Hence the differences of
+\((u_j-y)^2-y^2\) across points \(y\) of side \(j\) give
+all mixed products \(u_jd_i\), and then one such spoke square
+gives \(u_j^2\). The outer edges supply \(u_iu_j\).
+Lemma~\ref{lem:stress} and the matrix-tree theorem imply
+\begin{equation}\label{eq:obstruction}
+ 2\beta\notin\Z,\quad 2\beta<t+1 \quad\Longrightarrow\quad
+ G_t\notin\G_\beta .
+\end{equation}
+
+\subsection{Treewidth of the dual}
+Besides the exterior face, the faces of \(G_t\) are
+\[
+ U_p=\{p+e_i:1\le i\le3\}\quad(p\in V(\Delta_{t-2})),
+ \qquad
+ F_y=\{v_i(y):1\le i\le3\}\quad(y\in V(\Delta_t)),
+\]
+where \(v_i(y)=y-e_i\) for \(y_i>0\) and \(v_i(y)=O_i\)
+otherwise. The \(F_y\) with no zero coordinate are the other
+orientation of interior triangles, those with one zero coordinate
+are the side-fan faces, and those with two zeros are corner faces.
+
+In the dual, the \(U_p\) form an independent set of degree-three
+vertices, with respective neighbors \(F_{p+\mathbf{1}-e_i}\),
+where \(\mathbf{1}=(1,1,1)\). The exterior vertex has neighbors
+\(F_{te_i}\). Eliminate all \(U_p\), putting a clique on each
+neighborhood. The graph on the \(F_y\) is now \(\Delta_t\):
+for \(y=w+e_i,z=w+e_j\) with \(i\ne j\), write \(k\) for the
+remaining index. If \(w_k=0\), the two faces meet along the spoke
+\(wO_k\). If \(w_k>0\), their new edge is supplied by eliminating
+\(U_{w-e_k}\). Conversely, every original edge between two \(F\)-faces
+is of the first form, and every added edge is of the second.
+The exterior vertex is unchanged.
+
+We recall the bound \(\tw(\Delta_s)\le s\) for \(s\ge2\)
+\cite[\S2, after Lemma~4]{FHJM}; the following elimination order also proves it.
+Write rows as \(R_r=((j,r-j,s-r):0\le j\le r)\).
+Eliminate \(R_0,\ldots,R_{s-2}\) from left to right.
+At entry \(j\) of \(R_r\), only \(r-j\) later entries in its row
+and the first \(j+2\) entries in \(R_{r+1}\) can be neighbors.
+Indeed, previous rows fill only the current row; elimination
+within a row propagates only the prefix of its next-row neighbors.
+This gives at most \(r+2\le s\) neighbors.
+Of the last two rows, remove the right endpoint of \(R_s\)
+first (degree two). Then remove the rest of \(R_s\) from the left.
+At index \(j\le s-2\) the remaining neighbors are at most
+the next bottom entry and the first \(j+1\) entries of \(R_{s-1}\).
+The last bottom entry sees at most the \(s\) penultimate entries.
+Remove the penultimate row last. This gives the stated bound.
+Keeping the exterior vertex throughout costs at most one in
+the elimination of \(\Delta_t\); the earlier eliminations had
+degree three. Therefore
+\[
+ \tw(G_t^*)\le \max(3,t+1)=t+1 .
+\]
+For a given non-half-integer \(\beta>1\), take \(t=\lfloor2\beta\rfloor\).
+Then \eqref{eq:width} includes \(G_t^*\), and
+\eqref{eq:obstruction} excludes \(G_t\).
+This proves Theorem~\ref{thm:dual}.
+
+\begin{corollary}\label{cor:oct}
+For \(1<\beta<3/2\), the octahedron \(K_{2,2,2}\) is a
+minor-minimal graph outside \(\G_\beta\).
+\end{corollary}
+\begin{proof}
+The graph \(G_2\) is the octahedron: its inner and outer triangles
+are joined by all cross edges except a perfect matching.
+It is planar and therefore has no \(K_5\) minor.
+It is excluded by \eqref{eq:obstruction}.
+After deleting an edge, its two endpoints are nonadjacent and have
+degree three. Eliminate them first, then the four remaining
+vertices, to see that the resulting graph has width at most three.
+After contracting an edge, the simplification is \(K_5-e\):
+the untouched original part gives the missing pair.
+It has width at most three, by eliminating an endpoint of the
+missing edge first. Vertex deletions likewise produce subgraphs
+of \(K_5-e\). Apply \eqref{eq:width}, the positive linear substitution
+for parallel edges, and minor closure.
+\end{proof}
+
+\paragraph{Further consequences.}
+The exact set of admissible positive exponents for each \(G_t\)
+is the union of the positive half-integers and \([(t+1)/2,\infty)\).
+For \(t\ge3\), keep all three outer vertices during elimination of
+\(\Delta_{t-1}\), giving \(\tw(G_t)\le t+2\). For \(t=2\) eliminate
+two opposite nonadjacent vertices first and then the remaining
+four to obtain width at most four. Together with
+\eqref{eq:obstruction} this proves the assertion.
+Similarly the bare grid \(\Delta_s\), \(s\ge2\), has the positive
+half-integers and \([(s-1)/2,\infty)\) as its exact set, using
+only the inner part of the stress construction. Thus for each
+fixed positive non-half-integer \(\beta\), the class \(\G_\beta\)
+has bounded treewidth: it is minor-closed and excludes the
+planar graph \(\Delta_{\lfloor2\beta\rfloor+2}\), so the grid-minor
+theorem applies \cite{CT}. The two graph examples for planar
+duality also give cycle matroids witnessing nonclosure of the
+corresponding matroid class under duality, since
+\(M(G^*)=M(G)^*\) for a connected plane graph. We make no
+general claim about matroid sums, the full graph classification
+in Problem~1.13\(^{\prime}\), or constancy on half-integer intervals
+in Question~1.14.
+
+\paragraph{Scope of verification.}
+Lean 4 checks the abstract Wils finite-difference argument and the joint
+translation lemma for the clique-sum proof. It also checks the finite graph
+and rational rank identities for the octahedron. These checks do not
+formalize the Schur complement construction for graphs, the passage between
+derivatives and finite differences, or the analytic cone and graph-family
+arguments. The exact scripts test finite identities rather than the analytic
+theorem. AI assistance was used to develop, draft, and internally check this
+work; internal review is not external peer review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CT}
+J. Chuzhoy and Z. Tan,
+\emph{Towards tight(er) bounds for the excluded grid theorem},
+J. Combin. Theory Ser. B \textbf{146} (2021), 219--265.
+\href{https://arxiv.org/abs/1901.07944}{arXiv:1901.07944}.
+\bibitem{DB}
+F. D\"orfler and F. Bullo,
+\emph{Kron reduction of graphs with applications to electrical networks},
+IEEE Trans. Circuits Syst. I Regul. Pap. \textbf{60} (2013), 150--163.
+\href{https://doi.org/10.1109/TCSI.2012.2215780}{doi:10.1109/TCSI.2012.2215780}.
+\bibitem{FHJM}
+S. Fiorini, T. Huynh, G. Joret, and C. Muller,
+\emph{Unavoidable minors for graphs with large \(\ell_p\)-dimension},
+Discrete Comput. Geom. \textbf{66} (2021), 301--343.
+\href{https://doi.org/10.1007/s00454-021-00285-5}{doi:10.1007/s00454-021-00285-5}.
+\bibitem{Sal}
+D. S. P. Salazar,
+\emph{Bounded treewidth and complete monotonicity for Scott--Sokal
+spanning-tree polynomials},
+\href{https://arxiv.org/abs/2606.26275}{arXiv:2606.26275} (2026).
+\bibitem{SS}
+A. D. Scott and A. D. Sokal,
+\emph{Complete monotonicity for inverse powers of some combinatorially
+defined polynomials}, Acta Math. \textbf{213} (2014), 323--392.
+\href{https://doi.org/10.1007/s11511-014-0121-6}{doi:10.1007/s11511-014-0121-6}.
+\bibitem{Wils}
+W. Wils,
+\emph{The ideal center of partially ordered vector spaces},
+Acta Math. \textbf{127} (1971), 41--77.
+\href{https://doi.org/10.1007/BF02392051}{doi:10.1007/BF02392051}.
+\end{thebibliography}
+\end{document}

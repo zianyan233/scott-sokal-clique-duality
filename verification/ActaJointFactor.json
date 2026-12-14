@@ -1,0 +1,48 @@
+{
+  "source": {
+    "ActaJointFactor": "44eaebdcd5c2b747e4daba5cc0d839a85b3d7956fda5c511b5c6f3853808c24d"
+  },
+  "rows": [
+    {
+      "name": "ActaJointFactor",
+      "rc": 0,
+      "elapsed": 4.32,
+      "rss_sample": 946104,
+      "rss_child_highwater": 948376,
+      "min_mem": 8469356,
+      "min_disk": [
+        6438520,
+        5103192
+      ],
+      "stdout_sha": "3b4469b91ade065f6d6da90637369ad9da3f80be20320000a7fe1e2be1e286a1",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "ActaMixedShift.branches_pure",
+      [
+        "propext",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.diffs_joint_factor",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaMixedShift.dmc_of_pure_tests",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

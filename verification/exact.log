@@ -1,0 +1,2 @@
+rank L = 5; S = h^T h; kernel dimension = 4; det M = -16; both inverses exact
+K2,2,2: tw = 4; dual cube: width <= 3; 12 deletions, 12 contractions, 6 vertex deletions: width <= 3

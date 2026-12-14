@@ -1,0 +1,145 @@
+{
+  "source": {
+    "ActaClique.Wils": "e4ada3c1012ea3545becf1cb732236665145972eba3032b1182554f7c9204b0e",
+    "ActaClique.Difference": "bd64fca95d153bd5359d0d1d41fb5b3db0ff0909fd9e626a47a7c8ad125c0d9a",
+    "Audit": "2c0b92a207bb971a5ea2147bda25464b0673f78725a7c6b9acdee97e8feaa7e9"
+  },
+  "rows": [
+    {
+      "name": "ActaClique.Wils",
+      "rc": 0,
+      "elapsed": 4.648,
+      "rss_sample": 1026684,
+      "rss_child_highwater": 1026596,
+      "min_mem": 8461440,
+      "min_disk": [
+        6434392,
+        5103192
+      ],
+      "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    },
+    {
+      "name": "ActaClique.Difference",
+      "rc": 0,
+      "elapsed": 4.056,
+      "rss_sample": 1017576,
+      "rss_child_highwater": 1026596,
+      "min_mem": 8460772,
+      "min_disk": [
+        6433940,
+        5103192
+      ],
+      "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    },
+    {
+      "name": "Audit",
+      "rc": 0,
+      "elapsed": 1.919,
+      "rss_sample": 978312,
+      "rss_child_highwater": 1026596,
+      "min_mem": 8457200,
+      "min_disk": [
+        6433936,
+        5103192
+      ],
+      "stdout_sha": "06c497937129e3ad63ca9b4cb2677e89430645d28ca05dba578b55f2be78cc9e",
+      "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": null
+    }
+  ],
+  "axioms": [
+    [
+      "ActaClique.Wils.wPolynomialRecurrence",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Wils.wPolynomialInCone",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Wils.secondIteratePreserves",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Wils.boundedConvexFirst",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Wils.normalOperatorCone",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Wils.productOnCone",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Difference.tests_shift",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Difference.tests_delta",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Difference.signedShiftsBound",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Difference.signedShiftsNormal",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "ActaClique.Difference.normalizedShiftProduct",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "pin": "0df444a360eaa60ab8c11dca51a86af692955474"
+}
